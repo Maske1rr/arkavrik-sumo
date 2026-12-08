@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Аркаврик: Неон-Сумо</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div id="hud-cards"></div>
+      <div id="hud-timer"><div class="lbl">ВРЕМЯ</div><div id="timer">2:00</div></div>
+    </div>
+    <div id="announce"></div>
+    <div id="hud-hint">WASD / СТРЕЛКИ — бег · ПРОБЕЛ — рывок</div>
+    <button id="btn-quit" class="mini" title="Выйти в меню">✕</button>
+    <button id="btn-mute-hud" class="mini" title="Звук">♪</button>
+  </div>
+
+  <!-- сенсорное управление -->
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <button id="btn-dash">РЫВОК</button>
+  </div>
+
+  <!-- ============ ГЛАВНОЕ МЕНЮ ============ -->
+  <section id="scr-menu" class="screen">
+    <div class="logo">
+      <div class="logo-top">АРКАВРИК</div>
+      <div class="logo-sub">НЕОН-СУМО</div>
+    </div>
+    <canvas id="menu-dino" width="160" height="160"></canvas>
+    <div class="panel">
+      <label class="field">
+        <span>ТВОЁ ИМЯ</span>
+        <input id="inp-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="АРКАВРИК">
+      </label>
+      <button id="btn-create" class="btn primary">СОЗДАТЬ КОМНАТУ</button>
+      <div class="join-row">
+        <input id="inp-code" maxlength="4" autocomplete="off" spellcheck="false" placeholder="КОД">
+        <button id="btn-join" class="btn">ВОЙТИ</button>
+      </div>
+      <button id="btn-howto" class="btn ghost">КАК ИГРАТЬ?</button>
+    </div>
+    <div class="insert-coin">INSERT COIN</div>
+    <div class="footer">ХАКАТОН «АРКАДИУМ» · ТРЕК 2 <button id="btn-mute" class="mini inline" title="Звук">♪</button></div>
+  </section>
+
+  <!-- ============ КАК ИГРАТЬ ============ -->
+  <section id="scr-howto" class="screen hidden">
+    <h2 class="title">КАК ИГРАТЬ</h2>
+    <div class="panel wide howto">
+      <p><b class="c-lime">ЦЕЛЬ:</b> вытолкни других Аркавриков с неоновой арены. У каждого <b>3 жизни</b>. Последний на арене — победитель!</p>
+      <p><b class="c-cyan">УПРАВЛЕНИЕ:</b> WASD / стрелки — бег, ПРОБЕЛ — <b>рывок-таран</b>. На телефоне — джойстик слева, кнопка справа.</p>
+      <p><b class="c-pink">ТАРАН:</b> врезался рывком — соперник летит втрое дальше. Промахнулся — сам можешь улететь!</p>
+      <div class="pk-list">
+        <div><span class="pk pk-mega">M</span> МЕГА-ЗАВР — ты огромный и тяжёлый</div>
+        <div><span class="pk pk-turbo">T</span> ТУРБО — скорость и рывок почти без перезарядки</div>
+        <div><span class="pk pk-roar">R</span> РЁВ — взрывная волна раскидывает всех рядом</div>
+        <div><span class="pk pk-oneup">1UP</span> +1 ЖИЗНЬ</div>
+      </div>
+      <p><b class="c-yellow">ОСТОРОЖНО:</b> арена сжимается, а бамперы-пинболы отшвыривают. Через 2:00 побеждает тот, у кого больше жизней.</p>
+      <p><b class="c-lime">ПОДКЛЮЧЕНИЕ:</b> один создаёт комнату и отправляет код или ссылку друзьям. Все жмут «ГОТОВ» — матч начинается.</p>
+    </div>
+    <button id="btn-howto-back" class="btn">НАЗАД</button>
+  </section>
+
+  <!-- ============ ЛОББИ ============ -->
+  <section id="scr-lobby" class="screen hidden">
+    <h2 class="title">ЛОББИ</h2>
+    <div class="code-box">
+      <div class="code-lbl">КОД КОМНАТЫ</div>
+      <div id="room-code">----</div>
+      <div class="code-btns">
+        <button id="btn-copy-code" class="btn small">КОПИРОВАТЬ КОД</button>
+        <button id="btn-copy-link" class="btn small">КОПИРОВАТЬ ССЫЛКУ</button>
+      </div>
+      <div class="code-hint">Друзья: «ВОЙТИ» → ввести код. Или просто открыть ссылку.</div>
+    </div>
+    <div id="slots" class="slots"></div>
+    <div id="lobby-status" class="status">Ждём игроков…</div>
+    <div class="lobby-btns">
+      <button id="btn-ready" class="btn primary big">Я ГОТОВ!</button>
+      <button id="btn-leave" class="btn ghost">ВЫЙТИ</button>
+    </div>
+    <div class="tip" id="lobby-tip"></div>
+  </section>
+
+  <!-- ============ РЕЗУЛЬТАТЫ ============ -->
+  <section id="scr-results" class="screen hidden">
+    <h2 class="title gameover">GAME OVER</h2>
+    <div id="winner"></div>
+    <table id="res-table"></table>
+    <div id="res-status" class="status"></div>
+    <div class="lobby-btns">
+      <button id="btn-rematch" class="btn primary big">РЕВАНШ!</button>
+      <button id="btn-res-leave" class="btn ghost">В МЕНЮ</button>
+    </div>
+  </section>
+
+  <!-- ============ ОВЕРЛЕИ ============ -->
+  <div id="overlay" class="hidden">
+    <div class="ov-box">
+      <canvas id="ov-dino" width="96" height="96"></canvas>
+      <div id="ov-text">ПОДКЛЮЧЕНИЕ…</div>
+      <div id="ov-sub"></div>
+      <button id="ov-btn" class="btn small hidden">В МЕНЮ</button>
+    </div>
+  </div>
+  <div id="toasts"></div>
+  <div id="crt"></div>
+
+  <script src="config.js"></script>
+  <script src="shared/game.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

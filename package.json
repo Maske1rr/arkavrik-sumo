@@ -1,0 +1,17 @@
+{
+  "name": "arkavrik-neon-sumo",
+  "version": "1.0.0",
+  "description": "Аркаврик: Неон-Сумо — онлайн-игра для хакатона Аркадиум (трек 2)",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "build:itch": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }; New-Item -ItemType Directory dist | Out-Null; Compress-Archive -Path client/* -DestinationPath dist/arkavrik-neon-sumo-itch.zip\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

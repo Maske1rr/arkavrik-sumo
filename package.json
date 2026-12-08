@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node server/index.js",
-    "build:itch": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }; New-Item -ItemType Directory dist | Out-Null; Compress-Archive -Path client/* -DestinationPath dist/arkavrik-neon-sumo-itch.zip\""
+    "build:itch": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }; New-Item -ItemType Directory dist | Out-Null; tar -a -cf dist/arkavrik-neon-sumo-itch.zip -C client index.html style.css config.js js shared\""
   },
   "engines": {
     "node": ">=18"
